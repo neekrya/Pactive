@@ -221,6 +221,22 @@ a:hover > .arr, button:hover > .arr { transform: translateX(6px); }
 .form .err { font-size: 15px; }
 .form .hp { position: absolute; left: -9999px; }
 
+/* early access popup */
+html:has(.pop[open]) { overflow: hidden; }
+.pop { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; opacity: 0; transform: translateY(28px); transition: opacity 0.35s, transform 0.5s var(--out), display 0.5s allow-discrete, overlay 0.5s allow-discrete; }
+.pop[open] { opacity: 1; transform: none; }
+.pop::backdrop { background: rgba(5, 5, 5, 0.72); opacity: 0; transition: opacity 0.35s, display 0.5s allow-discrete, overlay 0.5s allow-discrete; }
+.pop[open]::backdrop { opacity: 1; }
+@starting-style {
+  .pop[open] { opacity: 0; transform: translateY(28px); }
+  .pop[open]::backdrop { opacity: 0; }
+}
+.pop .panel { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 44px); }
+.pop h2 { padding-right: 48px; }
+.pop .form, .pop .stack { margin-top: 14px; max-width: none; }
+.pop .x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; font-size: 28px; line-height: 1; transition: rotate 0.4s var(--out); }
+.pop .x:hover { rotate: 90deg; }
+
 /* prose */
 .prose { max-width: 66ch; display: flex; flex-direction: column; gap: 16px; }
 .prose h2 { margin-top: 36px; }

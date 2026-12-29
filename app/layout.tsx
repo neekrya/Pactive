@@ -4,6 +4,7 @@ import '@fontsource-variable/inter-tight/wght.css';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { JoinDialog } from '@/components/JoinDialog';
 import { Motion } from '@/components/Motion';
 import { HELLO, LINKEDIN, SITE_URL } from '@/lib/site';
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <JoinDialog />
         <Motion />
       </body>
     </html>

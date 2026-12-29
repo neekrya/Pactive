@@ -5,10 +5,10 @@ import { HELLO, PACTS } from '@/lib/site';
 
 type State = 'idle' | 'busy' | 'saved' | 'mail';
 
-export function JoinForm() {
+export function JoinForm({ pact: chosen = '' }: { pact?: string }) {
   const [state, setState] = useState<State>('idle');
   const [error, setError] = useState('');
-  const [pact, setPact] = useState('');
+  const [pact, setPact] = useState(chosen);
 
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get('pact');
